@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>กระดานข้อมูล · Disboard Style</title>
+  <style>
+    :root {
+      --bg: #18191c;
+      --card: #232428;
+      --card-2: #2b2d31;
+      --border: #383a40;
+      --text: #f2f3f5;
+      --muted: #b5bac1;
+      --accent: #00b0f4;
+      --accent-text: #0b1318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .board {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .box-title {
+      font-weight: 700;
+      font-size: 16px;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .content {
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .content ul { margin: 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <!-- 1. ข่าวสารสำคัญประจำวัน -->
+    <section class="box" data-section="news">
+      <h2 class="box-title">📰 ข่าวสารสำคัญประจำวัน</h2>
+      <div class="chips">
+        <button class="chip active" data-target="news-pol">การเมือง-เศรษฐกิจ</button>
+        <button class="chip" data-target="news-stock">ข่าวหุ้น</button>
+      </div>
+      <div class="content" id="news-pol">
+        <ul><li>สรุปประเด็นนโยบายและทิศทางค่าเงินประจำวัน</li></ul>
+      </div>
+      <div class="content" id="news-stock" hidden>
+        <ul><li>สรุปดัชนีตลาดและหุ้นเด่นที่ถูกจับตามอง</li></ul>
+      </div>
+    </section>
+
+    <!-- 2. บันเทิง -->
+    <section class="box" data-section="ent">
+      <h2 class="box-title">🎵 บันเทิง</h2>
+      <div class="chips">
+        <button class="chip active" data-target="ent-luk">ลูกทุ่ง Cover (2)</button>
+        <button class="chip" data-target="ent-intl">สากล Cover (1)</button>
+      </div>
+      <div class="content" id="ent-luk">
+        <ul><li>เพลงลูกทุ่ง Cover #1</li><li>เพลงลูกทุ่ง Cover #2</li></ul>
+      </div>
+      <div class="content" id="ent-intl" hidden>
+        <ul><li>เพลงสากล Cover #1</li></ul>
+      </div>
+    </section>
+
+    <!-- 3. เมนูแนะนำ -->
+    <section class="box">
+      <h2 class="box-title">🍜 เมนูแนะนำ</h2>
+      <div class="chips">
+        <span class="chip active">ร้านอร่อยในพื้นที่ · ยอดนิยม · ราคาไม่แพง</span>
+      </div>
+      <div class="content">
+        <ul><li>ก๋วยเตี๋ยวต้มยำเจ้าเก่า — เริ่มต้น 50 บาท</li></ul>
+      </div>
+    </section>
+
+    <!-- 4. เกรดความรู้สุขภาพ -->
+    <section class="box">
+      <h2 class="box-title">🩺 เกรดความรู้สุขภาพ</h2>
+      <div class="content">
+        <p>ดื่มน้ำให้เพียงพอและพักผ่อนให้ครบ 7–8 ชั่วโมงต่อวัน</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('[data-section]').forEach((section) => {
+      const chips = section.querySelectorAll('.chip[data-target]');
+      const panels = section.querySelectorAll('.content[id]');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          panels.forEach((p) => { p.hidden = p.id !== chip.dataset.target; });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
