@@ -231,12 +231,12 @@
         </figure>
 
         <figure class="hero-photo-card center">
-          <img src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F.jpg" alt="รูปจิบกาแฟ" />
+          <img data-photo-group="coffee" src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F.jpg" alt="รูปจิบกาแฟ" />
           <figcaption class="hero-photo-label">จิบกาแฟยามเช้า</figcaption>
         </figure>
 
         <figure class="hero-photo-card">
-          <img src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%A7%E0%B8%99.jpg" alt="รูปบ้านสวน" />
+          <img data-photo-group="garden" src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%A7%E0%B8%99.jpg" alt="รูปบ้านสวน" />
           <figcaption class="hero-photo-label">บ้านและสวน</figcaption>
         </figure>
       </div>
@@ -255,7 +255,7 @@
           <div class="media-grid">
             <div class="cover-pair">
               <img class="media-cover" src="./watermarked_img_18003208139962215563.webp" alt="รูปโปรไฟล์เพลง" />
-              <img class="media-cover" src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F.jpg" alt="รูปจิบกาแฟคู่ปกเพลง" />
+              <img class="media-cover" data-photo-group="coffee" src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F.jpg" alt="รูปจิบกาแฟคู่ปกเพลง" />
             </div>
             <div>
               <p class="track-name">เอิ้นสั่งหลังสงกรานต์ (MP3)</p>
@@ -272,7 +272,7 @@
           <div class="media-grid">
             <div class="cover-pair">
               <img class="media-cover" src="./watermarked_img_18003208139962215563.webp" alt="รูปโปรไฟล์เพลง" />
-              <img class="media-cover" src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F.jpg" alt="รูปจิบกาแฟคู่ปกเพลง" />
+              <img class="media-cover" data-photo-group="coffee" src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F.jpg" alt="รูปจิบกาแฟคู่ปกเพลง" />
             </div>
             <div>
               <p class="track-name">Hotel California - Eagles (Acoustic Cover)</p>
@@ -313,6 +313,23 @@
       followBtn.textContent = followed ? '✓ กำลังติดตาม' : '+ ติดตามเพจ';
       followCount.textContent = `รวมเพลง Cover คุณภาพ · ผู้ติดตาม ${count} คน`;
     });
-  </script>
-</body>
-</html>
+
+    const candidates = {
+      coffee: [
+        './%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F.jpg',
+        './%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F_2.jpg',
+        './coffee.jpg',
+        './watermarked_img_18003208139962215563.webp'
+      ],
+      garden: [
+        './%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%A7%E0%B8%99.jpg',
+        './%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%A7%E0%B8%99_2.jpg',
+        './garden.jpg',
+        './watermarked_img_18003208139962215563.webp'
+      ]
+    };
+
+    document.querySelectorAll('img[data-photo-group]').forEach((img) => {
+      const group = img.dataset.photoGroup;
+      const list = candidates[group] || [];
+      let idx = 0;
