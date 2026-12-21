@@ -6,12 +6,12 @@
   <title>Disboard Hub · กระดานข้อมูล 2027</title>
   <style>
     :root {
-      --bg: #0c1020;
-      --card: rgba(20, 26, 48, 0.88);
-      --card-2: rgba(31, 40, 72, 0.85);
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #0b1020;
+      --card: rgba(20, 27, 52, 0.9);
+      --card-2: rgba(34, 45, 82, 0.88);
+      --border: rgba(255, 255, 255, 0.14);
       --text: #f5f7ff;
-      --muted: #b6c0e0;
+      --muted: #b8c2e3;
       --cyan: #22d3ee;
       --pink: #ec4899;
       --amber: #f59e0b;
@@ -25,12 +25,12 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 12% 15%, rgba(34, 211, 238, 0.22), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.24), transparent 38%),
-        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.14), transparent 45%),
+        radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.24), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.26), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.16), transparent 46%),
         var(--bg);
       min-height: 100vh;
-      padding: 24px 16px 48px;
+      padding: 24px 16px 52px;
     }
 
     .wrap {
@@ -48,8 +48,8 @@
       gap: 14px;
       padding: 20px 22px;
       border-radius: 20px;
-      background: linear-gradient(125deg, rgba(34, 211, 238, 0.2), rgba(236, 72, 153, 0.22));
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(125deg, rgba(34, 211, 238, 0.22), rgba(236, 72, 153, 0.24));
+      border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
 
@@ -57,7 +57,6 @@
       margin: 0;
       font-size: 24px;
       font-weight: 800;
-      letter-spacing: 0.4px;
       background: linear-gradient(90deg, #67e8f9, #f472b6, #fde047);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -129,10 +128,8 @@
       margin-top: 12px;
       padding: 14px;
       border-radius: 16px;
-      background: linear-gradient(145deg, rgba(34, 211, 238, 0.12), rgba(236, 72, 153, 0.14));
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: grid;
-      gap: 12px;
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.14), rgba(236, 72, 153, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .media-grid {
@@ -151,7 +148,7 @@
       height: 165px;
       object-fit: cover;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
@@ -194,7 +191,11 @@
       box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
     }
 
-    .btn-dl:hover { filter: brightness(1.08); }
+    .status-msg {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #fde047;
+    }
 
     .follow-box {
       display: flex;
@@ -204,8 +205,8 @@
       gap: 12px;
       padding: 14px 18px;
       border-radius: 16px;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(34, 211, 238, 0.16));
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(34, 211, 238, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .btn-follow {
@@ -235,8 +236,8 @@
     <section class="box" data-section="news">
       <h2 class="box-title">📰 ข่าวสารสำคัญประจำวัน</h2>
       <div class="chips">
-        <button class="chip active" data-target="news-pol">การเมือง-เศรษฐกิจ</button>
-        <button class="chip" data-target="news-stock">ข่าวหุ้น</button>
+        <button class="chip active" data-target="news-pol" type="button">การเมือง-เศรษฐกิจ</button>
+        <button class="chip" data-target="news-stock" type="button">ข่าวหุ้น</button>
       </div>
       <div class="content" id="news-pol">
         <ul><li>สรุปประเด็นนโยบายและทิศทางค่าเงินประจำวัน</li></ul>
@@ -250,8 +251,8 @@
     <section class="box" data-section="ent">
       <h2 class="box-title">🎵 บันเทิง</h2>
       <div class="chips">
-        <button class="chip" data-target="ent-luk">ลูกทุ่ง Cover (2)</button>
-        <button class="chip active" data-target="ent-intl">สากล Cover (1)</button>
+        <button class="chip" data-target="ent-luk" type="button">ลูกทุ่ง Cover (2)</button>
+        <button class="chip active" data-target="ent-intl" type="button">สากล Cover (1)</button>
       </div>
 
       <div class="content" id="ent-luk" hidden>
@@ -267,23 +268,28 @@
           <div class="media-grid">
             <img
               class="media-cover"
-              src="./watermarked_img_18003208139962215563.webp"
+              src="watermarked_img_18003208139962215563.webp"
               alt="หน้าปกเพลง Cover"
             />
             <div>
               <p class="track-name">Hotel California - Eagles (Acoustic Cover)</p>
               <p class="track-note">กดเล่นฟังสดบนหน้าเพจ หรือกดปุ่มดาวน์โหลดเพื่อเก็บไฟล์ MP3</p>
-              <audio
-                controls
-                preload="metadata"
-                src="./vidssave.com%20Hotel%20California%20-%20Eagles%20_%20PLETHORA%20(Acoustic%20Cover)%20LOW.mp3"
-              ></audio>
+              <audio id="audioPlayer" controls preload="metadata">
+                <source
+                  src="vidssave.com%20Hotel%20California%20-%20Eagles%20_%20PLETHORA%20(Acoustic%20Cover)%20LOW.mp3"
+                  type="audio/mpeg"
+                />
+                เบราว์เซอร์ของคุณไม่รองรับเครื่องเล่นเสียง HTML5
+              </audio>
               <div class="actions">
                 <a
                   class="btn-dl"
-                  href="./vidssave.com%20Hotel%20California%20-%20Eagles%20_%20PLETHORA%20(Acoustic%20Cover)%20LOW.mp3"
+                  href="vidssave.com%20Hotel%20California%20-%20Eagles%20_%20PLETHORA%20(Acoustic%20Cover)%20LOW.mp3"
                   download="Hotel-California-Acoustic-Cover.mp3"
                 >⬇ ดาวน์โหลด MP3</a>
+              </div>
+              <div class="status-msg" id="audioStatus" hidden>
+                ไม่สามารถโหลดไฟล์ MP3 ได้ — แนะนำให้เปลี่ยนชื่อไฟล์ใน repo เป็น <code>song1.mp3</code> แล้วแก้ในโค้ด
               </div>
             </div>
           </div>
@@ -299,6 +305,14 @@
       </div>
       <div class="content">
         <ul><li>ก๋วยเตี๋ยวต้มยำเจ้าเก่า — เริ่มต้น 50 บาท</li></ul>
+      </div>
+    </section>
+
+    <!-- 4. เกรดความรู้สุขภาพ -->
+    <section class="box">
+      <h2 class="box-title">🩺 เกรดความรู้สุขภาพ</h2>
+      <div class="content">
+        <ul><li>ดื่มน้ำให้เพียงพอและพักผ่อนให้ครบ 7–8 ชั่วโมงต่อวัน</li></ul>
       </div>
     </section>
 
@@ -339,6 +353,14 @@
       followBtn.textContent = followed ? '✓ กำลังติดตาม' : '+ ติดตามเพจ';
       followCount.textContent = `ผู้ติดตามตอนนี้: ${count} คน`;
     });
+
+    const audio = document.getElementById('audioPlayer');
+    const statusMsg = document.getElementById('audioStatus');
+    if (audio && statusMsg) {
+      audio.addEventListener('error', () => {
+        statusMsg.hidden = false;
+      }, true);
+    }
   </script>
 </body>
 </html>
