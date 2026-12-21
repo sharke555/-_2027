@@ -3,43 +3,90 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>กระดานข้อมูล · Disboard Style</title>
+  <title>Disboard Hub · กระดานข้อมูล 4 หัวข้อ</title>
   <style>
     :root {
-      --bg: #18191c;
-      --card: #232428;
-      --card-2: #2b2d31;
-      --border: #383a40;
-      --text: #f2f3f5;
-      --muted: #b5bac1;
-      --accent: #00b0f4;
-      --accent-text: #0b1318;
+      --bg: #0b0f1d;
+      --card: rgba(20, 26, 46, 0.82);
+      --card-2: rgba(34, 43, 74, 0.72);
+      --border: rgba(120, 160, 255, 0.22);
+      --text: #f4f7ff;
+      --muted: #b2bfd9;
+      --cyan: #00e5ff;
+      --violet: #9b5cff;
+      --pink: #ff4ecd;
+      --grad: linear-gradient(135deg, var(--cyan), var(--violet), var(--pink));
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px;
+      min-height: 100vh;
+      padding: 28px 18px 48px;
       font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
-      background: var(--bg);
       color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(255, 78, 205, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(155, 92, 255, 0.2), transparent 50%),
+        var(--bg);
     }
     .board {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 16px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 20px 22px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(155, 92, 255, 0.18) 55%, rgba(255, 78, 205, 0.14));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: 0.2px;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #071019;
+      background: var(--grad);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
     }
     .box {
+      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
+      border-radius: 16px;
+      padding: 18px 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 16px 38px rgba(0, 229, 255, 0.12);
     }
     .box-title {
-      font-weight: 700;
-      font-size: 16px;
       margin: 0 0 12px;
+      font-size: 16.5px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -58,27 +105,36 @@
       padding: 6px 14px;
       font-size: 13.5px;
       cursor: pointer;
-      transition: 0.15s ease;
+      transition: 0.18s ease;
     }
-    .chip:hover { border-color: var(--accent); }
+    .chip:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
+    }
     .chip.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
+      background: var(--grad);
+      color: #070b14;
+      border-color: transparent;
       font-weight: 700;
+      box-shadow: 0 0 18px rgba(155, 92, 255, 0.45);
     }
     .content {
-      border-top: 1px dashed var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 12px;
-      font-size: 14px;
+      font-size: 14.2px;
       color: var(--muted);
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .content ul { margin: 0; padding-left: 18px; }
   </style>
 </head>
 <body>
   <main class="board">
+    <header class="hero">
+      <h1>⚡ DISBOARD · DAILY HUB</h1>
+      <span class="badge">NEON DISBOARD EDITION</span>
+    </header>
+
     <!-- 1. ข่าวสารสำคัญประจำวัน -->
     <section class="box" data-section="news">
       <h2 class="box-title">📰 ข่าวสารสำคัญประจำวัน</h2>
