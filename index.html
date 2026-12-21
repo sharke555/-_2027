@@ -173,7 +173,7 @@
 
     .media-grid {
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 240px 1fr;
       gap: 14px;
       align-items: center;
     }
@@ -182,7 +182,22 @@
       .media-grid { grid-template-columns: 1fr; }
     }
 
-    .media-cover { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; }
+    /* คู่รูปโปรไฟล์เพลง + รูปจิบกาแฟ */
+    .cover-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .media-cover {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: block;
+    }
+
     .track-name { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #fff; }
     audio { width: 100%; border-radius: 999px; }
 
@@ -227,6 +242,7 @@
 
         <figure class="hero-photo-card center">
           <img
+            class="coffee-photo"
             src="./coffee.jpg"
             alt="รูปนั่งจิบกาแฟ"
           />
@@ -254,7 +270,10 @@
         <ul><li>เพลงลูกทุ่ง Cover #1 — เอิ้นสั่งหลังสงกรานต์</li></ul>
         <div class="media-card">
           <div class="media-grid">
-            <img class="media-cover" src="./watermarked_img_18003208139962215563.webp" alt="ปกเพลง" />
+            <div class="cover-pair">
+              <img class="media-cover" src="./watermarked_img_18003208139962215563.webp" alt="รูปโปรไฟล์เพลง" />
+              <img class="media-cover coffee-photo" src="./coffee.jpg" alt="รูปนั่งจิบกาแฟคู่ปกเพลง" />
+            </div>
             <div>
               <p class="track-name">เอิ้นสั่งหลังสงกรานต์ (MP3)</p>
               <audio id="lukAudio" controls preload="metadata">
@@ -271,7 +290,10 @@
         <ul><li>เพลงสากล Cover #1 — Hotel California (Acoustic Cover)</li></ul>
         <div class="media-card">
           <div class="media-grid">
-            <img class="media-cover" src="./watermarked_img_18003208139962215563.webp" alt="ปกเพลง" />
+            <div class="cover-pair">
+              <img class="media-cover" src="./watermarked_img_18003208139962215563.webp" alt="รูปโปรไฟล์เพลง" />
+              <img class="media-cover coffee-photo" src="./coffee.jpg" alt="รูปนั่งจิบกาแฟคู่ปกเพลง" />
+            </div>
             <div>
               <p class="track-name">Hotel California - Eagles (Acoustic Cover)</p>
               <audio controls preload="metadata" src="./vidssave.com%20Hotel%20California%20-%20Eagles%20_%20PLETHORA%20(Acoustic%20Cover)%20LOW.mp3"></audio>
@@ -317,6 +339,16 @@
     if (lukAudio && lukErr) {
       lukAudio.addEventListener('error', () => { lukErr.hidden = false; }, true);
     }
+
+    // ถ้ายังไม่อัปโหลด coffee.jpg ให้สำรองไปใช้รูปปกที่มีอยู่ก่อนเพื่อไม่ให้ขึ้นรูปเสีย
+    const fallbackImg = './watermarked_img_18003208139962215563.webp';
+    document.querySelectorAll('.coffee-photo').forEach((img) => {
+      img.addEventListener('error', () => {
+        if (img.dataset.fallbackDone) return;
+        img.dataset.fallbackDone = '1';
+        img.src = fallbackImg;
+      });
+    });
   </script>
 </body>
 </html>
