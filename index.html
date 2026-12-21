@@ -1,137 +1,233 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Disboard Hub · กระดานข้อมูล 4 หัวข้อ</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disboard Hub · กระดานข้อมูล 2027</title>
   <style>
     :root {
-      --bg: #0b0f1d;
-      --card: rgba(20, 26, 46, 0.82);
-      --card-2: rgba(34, 43, 74, 0.72);
-      --border: rgba(120, 160, 255, 0.22);
-      --text: #f4f7ff;
-      --muted: #b2bfd9;
-      --cyan: #00e5ff;
-      --violet: #9b5cff;
-      --pink: #ff4ecd;
-      --grad: linear-gradient(135deg, var(--cyan), var(--violet), var(--pink));
+      --bg: #0c1020;
+      --card: rgba(20, 26, 48, 0.88);
+      --card-2: rgba(31, 40, 72, 0.85);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7ff;
+      --muted: #b6c0e0;
+      --cyan: #22d3ee;
+      --pink: #ec4899;
+      --amber: #f59e0b;
+      --emerald: #10b981;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      min-height: 100vh;
-      padding: 28px 18px 48px;
-      font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.18), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(255, 78, 205, 0.16), transparent 45%),
-        radial-gradient(circle at 50% 95%, rgba(155, 92, 255, 0.2), transparent 50%),
+        radial-gradient(circle at 12% 15%, rgba(34, 211, 238, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.24), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.14), transparent 45%),
         var(--bg);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
     }
-    .board {
+
+    .wrap {
       max-width: 920px;
       margin: 0 auto;
       display: grid;
-      gap: 16px;
+      gap: 18px;
     }
+
     .hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       padding: 20px 22px;
-      background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(155, 92, 255, 0.18) 55%, rgba(255, 78, 205, 0.14));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(14px);
+      border-radius: 20px;
+      background: linear-gradient(125deg, rgba(34, 211, 238, 0.2), rgba(236, 72, 153, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #67e8f9, #f472b6, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #09101d;
+      background: linear-gradient(90deg, var(--cyan), #f472b6);
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.45);
+    }
+
+    .box {
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .box-title {
+      margin: 0 0 12px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .chip.active {
+      color: #081018;
+      font-weight: 700;
+      border-color: transparent;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+    }
+
+    .content ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .media-card {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.12), rgba(236, 72, 153, 0.14));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      gap: 12px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .media-grid { grid-template-columns: 1fr; }
+    }
+
+    .media-cover {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .track-name {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .track-note {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    audio {
+      width: 100%;
+      border-radius: 999px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(90deg, #ec4899, #f59e0b);
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
+    }
+
+    .btn-dl:hover { filter: brightness(1.08); }
+
+    .follow-box {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-    .hero h1 {
-      margin: 0;
-      font-size: 21px;
-      letter-spacing: 0.2px;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .badge {
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      color: #071019;
-      background: var(--grad);
-      box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
-    }
-    .box {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--border);
+      padding: 14px 18px;
       border-radius: 16px;
-      padding: 18px 20px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(34, 211, 238, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
-    .box:hover {
-      transform: translateY(-2px);
-      border-color: rgba(0, 229, 255, 0.5);
-      box-shadow: 0 16px 38px rgba(0, 229, 255, 0.12);
-    }
-    .box-title {
-      margin: 0 0 12px;
-      font-size: 16.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
+
+    .btn-follow {
+      border: 0;
+      padding: 9px 18px;
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13.5px;
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-    .chip:hover {
-      border-color: var(--cyan);
-      box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
-    }
-    .chip.active {
-      background: var(--grad);
-      color: #070b14;
-      border-color: transparent;
       font-weight: 700;
-      box-shadow: 0 0 18px rgba(155, 92, 255, 0.45);
+      color: #06131a;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      cursor: pointer;
     }
-    .content {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 12px;
-      font-size: 14.2px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .content ul { margin: 0; padding-left: 18px; }
+
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
-  <main class="board">
+  <main class="wrap">
     <header class="hero">
-      <h1>⚡ DISBOARD · DAILY HUB</h1>
+      <div>
+        <h1 class="hero-title">⚡ DISBOARD · DAILY HUB</h1>
+        <p class="hero-sub">รวมข่าวสาร เพลง Cover ดาวน์โหลดได้ และเมนูแนะนำประจำวัน</p>
+      </div>
       <span class="badge">NEON DISBOARD EDITION</span>
     </header>
 
@@ -154,17 +250,44 @@
     <section class="box" data-section="ent">
       <h2 class="box-title">🎵 บันเทิง</h2>
       <div class="chips">
-        <button class="chip active" data-target="ent-luk">ลูกทุ่ง Cover (2)</button>
-        <button class="chip" data-target="ent-intl">สากล Cover (1)</button>
+        <button class="chip" data-target="ent-luk">ลูกทุ่ง Cover (2)</button>
+        <button class="chip active" data-target="ent-intl">สากล Cover (1)</button>
       </div>
-      <div class="content" id="ent-luk">
-        <ul><li>เพลงลูกทุ่ง Cover #1</li><li>เพลงลูกทุ่ง Cover #2</li></ul>
+
+      <div class="content" id="ent-luk" hidden>
+        <ul>
+          <li>เพลงลูกทุ่ง Cover #1 (รออัปโหลดไฟล์ MP3 เพิ่ม)</li>
+          <li>เพลงลูกทุ่ง Cover #2 (รออัปโหลดไฟล์ MP3 เพิ่ม)</li>
+        </ul>
       </div>
-      <div class="content" id="ent-intl" hidden>
-        <ul><li>เพลงสากล Cover #1</li></ul>
-    <div class="content" id="ent-intl" hidden>
-        <ul><li>เพลงสากล Cover #1</li></ul>
-        <audio controls preload="metadata" src="./hotel-california.mp3"></audio>
+
+      <div class="content" id="ent-intl">
+        <ul><li>เพลงสากล Cover #1 — Hotel California (Acoustic Cover)</li></ul>
+        <div class="media-card">
+          <div class="media-grid">
+            <img
+              class="media-cover"
+              src="./watermarked_img_18003208139962215563.webp"
+              alt="หน้าปกเพลง Cover"
+            />
+            <div>
+              <p class="track-name">Hotel California - Eagles (Acoustic Cover)</p>
+              <p class="track-note">กดเล่นฟังสดบนหน้าเพจ หรือกดปุ่มดาวน์โหลดเพื่อเก็บไฟล์ MP3</p>
+              <audio
+                controls
+                preload="metadata"
+                src="./vidssave.com%20Hotel%20California%20-%20Eagles%20_%20PLETHORA%20(Acoustic%20Cover)%20LOW.mp3"
+              ></audio>
+              <div class="actions">
+                <a
+                  class="btn-dl"
+                  href="./vidssave.com%20Hotel%20California%20-%20Eagles%20_%20PLETHORA%20(Acoustic%20Cover)%20LOW.mp3"
+                  download="Hotel-California-Acoustic-Cover.mp3"
+                >⬇ ดาวน์โหลด MP3</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -179,26 +302,42 @@
       </div>
     </section>
 
-    <!-- 4. เกรดความรู้สุขภาพ -->
-    <section class="box">
-      <h2 class="box-title">🩺 เกรดความรู้สุขภาพ</h2>
-      <div class="content">
-        <p>ดื่มน้ำให้เพียงพอและพักผ่อนให้ครบ 7–8 ชั่วโมงต่อวัน</p>
+    <!-- กล่องติดตามเพจ -->
+    <section class="follow-box">
+      <div>
+        <strong>✨ ติดตามอัปเดตเพลงและข่าวใหม่</strong>
+        <div class="hero-sub" id="followCount">ผู้ติดตามตอนนี้: 128 คน</div>
       </div>
+      <button class="btn-follow" id="followBtn" type="button">+ ติดตามเพจ</button>
     </section>
   </main>
 
   <script>
     document.querySelectorAll('[data-section]').forEach((section) => {
       const chips = section.querySelectorAll('.chip[data-target]');
-      const panels = section.querySelectorAll('.content[id]');
+      const contents = section.querySelectorAll('.content[id]');
       chips.forEach((chip) => {
         chip.addEventListener('click', () => {
           chips.forEach((c) => c.classList.remove('active'));
           chip.classList.add('active');
-          panels.forEach((p) => { p.hidden = p.id !== chip.dataset.target; });
+          const targetId = chip.dataset.target;
+          contents.forEach((el) => {
+            el.hidden = el.id !== targetId;
+          });
         });
       });
+    });
+
+    const followBtn = document.getElementById('followBtn');
+    const followCount = document.getElementById('followCount');
+    let followed = false;
+    let count = 128;
+
+    followBtn.addEventListener('click', () => {
+      followed = !followed;
+      count += followed ? 1 : -1;
+      followBtn.textContent = followed ? '✓ กำลังติดตาม' : '+ ติดตามเพจ';
+      followCount.textContent = `ผู้ติดตามตอนนี้: ${count} คน`;
     });
   </script>
 </body>
