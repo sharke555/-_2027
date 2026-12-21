@@ -68,7 +68,6 @@
     }
 
     .hero-sub { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .pill-link {
@@ -119,7 +118,7 @@
       display: block;
     }
 
-    .hero-photo-card.center img { object-position: center 45%; }
+    .hero-photo-card.center img { object-position: center 42%; }
 
     .hero-photo-label {
       position: absolute;
@@ -182,12 +181,7 @@
       .media-grid { grid-template-columns: 1fr; }
     }
 
-    /* คู่รูปโปรไฟล์เพลง + รูปจิบกาแฟ */
-    .cover-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .cover-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .media-cover {
       width: 100%;
@@ -213,7 +207,6 @@
       background: linear-gradient(90deg, #ec4899, #f59e0b);
     }
 
-    .audio-err { margin-top: 8px; font-size: 12px; color: #fde047; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -233,27 +226,17 @@
 
       <div class="hero-gallery">
         <figure class="hero-photo-card">
-          <img
-            src="./watermarked_img_18003208139962215563.webp"
-            alt="รูป Profile เพจ"
-          />
+          <img src="./watermarked_img_18003208139962215563.webp" alt="รูป Profile เพจ" />
           <figcaption class="hero-photo-label">Profile</figcaption>
         </figure>
 
         <figure class="hero-photo-card center">
-          <img
-            class="coffee-photo"
-            src="./coffee.jpg"
-            alt="รูปนั่งจิบกาแฟ"
-          />
+          <img src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F.jpg" alt="รูปจิบกาแฟ" />
           <figcaption class="hero-photo-label">จิบกาแฟยามเช้า</figcaption>
         </figure>
 
         <figure class="hero-photo-card">
-          <img
-            src="./garden.jpg"
-            alt="รูปบ้านและสวน"
-          />
+          <img src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%A7%E0%B8%99.jpg" alt="รูปบ้านสวน" />
           <figcaption class="hero-photo-label">บ้านและสวน</figcaption>
         </figure>
       </div>
@@ -272,14 +255,11 @@
           <div class="media-grid">
             <div class="cover-pair">
               <img class="media-cover" src="./watermarked_img_18003208139962215563.webp" alt="รูปโปรไฟล์เพลง" />
-              <img class="media-cover coffee-photo" src="./coffee.jpg" alt="รูปนั่งจิบกาแฟคู่ปกเพลง" />
+              <img class="media-cover" src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F.jpg" alt="รูปจิบกาแฟคู่ปกเพลง" />
             </div>
             <div>
               <p class="track-name">เอิ้นสั่งหลังสงกรานต์ (MP3)</p>
-              <audio id="lukAudio" controls preload="metadata">
-                <source src="./%E0%B9%80%E0%B8%AD%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B9%8C.mp3" type="audio/mpeg" />
-              </audio>
-              <div class="audio-err" id="lukErr" hidden>เล่นไฟล์เสียงไม่ได้ — ลองอัปโหลดไฟล์ซ้ำเป็น song-songkran.mp3 แล้วแก้ src</div>
+              <audio controls preload="metadata" src="./%E0%B9%80%E0%B8%AD%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B9%8C.mp3"></audio>
               <a class="btn-dl" href="./%E0%B9%80%E0%B8%AD%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B9%8C.mp3" download="เอิ้นสั่งหลังสงกรานต์.mp3">⬇ ดาวน์โหลด MP3</a>
             </div>
           </div>
@@ -292,7 +272,7 @@
           <div class="media-grid">
             <div class="cover-pair">
               <img class="media-cover" src="./watermarked_img_18003208139962215563.webp" alt="รูปโปรไฟล์เพลง" />
-              <img class="media-cover coffee-photo" src="./coffee.jpg" alt="รูปนั่งจิบกาแฟคู่ปกเพลง" />
+              <img class="media-cover" src="./%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%B4%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F.jpg" alt="รูปจิบกาแฟคู่ปกเพลง" />
             </div>
             <div>
               <p class="track-name">Hotel California - Eagles (Acoustic Cover)</p>
@@ -332,22 +312,6 @@
       count += followed ? 1 : -1;
       followBtn.textContent = followed ? '✓ กำลังติดตาม' : '+ ติดตามเพจ';
       followCount.textContent = `รวมเพลง Cover คุณภาพ · ผู้ติดตาม ${count} คน`;
-    });
-
-    const lukAudio = document.getElementById('lukAudio');
-    const lukErr = document.getElementById('lukErr');
-    if (lukAudio && lukErr) {
-      lukAudio.addEventListener('error', () => { lukErr.hidden = false; }, true);
-    }
-
-    // ถ้ายังไม่อัปโหลด coffee.jpg ให้สำรองไปใช้รูปปกที่มีอยู่ก่อนเพื่อไม่ให้ขึ้นรูปเสีย
-    const fallbackImg = './watermarked_img_18003208139962215563.webp';
-    document.querySelectorAll('.coffee-photo').forEach((img) => {
-      img.addEventListener('error', () => {
-        if (img.dataset.fallbackDone) return;
-        img.dataset.fallbackDone = '1';
-        img.src = fallbackImg;
-      });
     });
   </script>
 </body>
