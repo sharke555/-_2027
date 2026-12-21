@@ -6,12 +6,12 @@
   <title>Disboard Hub · กระดานข้อมูล 2027</title>
   <style>
     :root {
-      --bg: #070b14;
-      --card: rgba(16, 23, 42, 0.92);
-      --card-2: rgba(29, 40, 70, 0.88);
-      --border: rgba(255, 255, 255, 0.14);
+      --bg: #0c1020;
+      --card: rgba(20, 26, 48, 0.88);
+      --card-2: rgba(31, 40, 72, 0.85);
+      --border: rgba(255, 255, 255, 0.12);
       --text: #f5f7ff;
-      --muted: #b8c2e3;
+      --muted: #b6c0e0;
       --cyan: #22d3ee;
       --pink: #ec4899;
       --amber: #f59e0b;
@@ -25,142 +25,58 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 12%, rgba(34, 211, 238, 0.25), transparent 38%),
-        radial-gradient(circle at 86% 16%, rgba(236, 72, 153, 0.26), transparent 40%),
-        radial-gradient(circle at 52% 92%, rgba(245, 158, 11, 0.14), transparent 48%),
+        radial-gradient(circle at 12% 15%, rgba(34, 211, 238, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.24), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.14), transparent 45%),
         var(--bg);
       min-height: 100vh;
-      padding: 24px 16px 56px;
+      padding: 24px 16px 48px;
     }
 
     .wrap {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
       display: grid;
       gap: 18px;
     }
 
     .hero {
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 18px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      padding: 22px;
-      border-radius: 22px;
-      background: linear-gradient(125deg, rgba(15, 23, 42, 0.94), rgba(88, 28, 135, 0.42) 55%, rgba(8, 145, 178, 0.35));
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 240px;
-      height: 240px;
-      right: -60px;
-      top: -70px;
-      border-radius: 50%;
-      background: conic-gradient(from 90deg, var(--cyan), var(--pink), var(--amber), var(--cyan));
-      filter: blur(48px);
-      opacity: 0.45;
-      pointer-events: none;
-    }
-
-    @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; }
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: linear-gradient(125deg, rgba(34, 211, 238, 0.2), rgba(236, 72, 153, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
 
     .hero-title {
       margin: 0;
-      font-size: 26px;
-      font-weight: 900;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
       background: linear-gradient(90deg, #67e8f9, #f472b6, #fde047);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-sub {
-      margin: 6px 0 12px;
-      font-size: 14px;
+      margin: 4px 0 0;
+      font-size: 13px;
       color: var(--muted);
     }
 
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
     .badge {
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #07101b;
-      background: linear-gradient(90deg, var(--cyan), #f472b6);
-      box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
-    }
-
-    .badge-outline {
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      color: #fde047;
-      border: 1px solid rgba(253, 224, 71, 0.45);
-      background: rgba(253, 224, 71, 0.08);
-    }
-
-    .profile-card {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px;
-      border-radius: 18px;
-      background: rgba(9, 13, 26, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .avatar {
-      width: 84px;
-      height: 84px;
-      border-radius: 16px;
-      object-fit: cover;
-      object-position: center 20%;
-      border: 2px solid var(--cyan);
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.4);
-      flex-shrink: 0;
-    }
-
-    .banner-strip {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      max-height: 230px;
-    }
-
-    .banner-strip img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .banner-caption {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      padding: 12px 18px;
-      background: linear-gradient(transparent, rgba(7, 11, 20, 0.92));
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
+      color: #09101d;
+      background: linear-gradient(90deg, var(--cyan), #f472b6);
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.45);
     }
 
     .box {
@@ -174,7 +90,7 @@
     .box-title {
       margin: 0 0 12px;
       font-size: 19px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .chips {
@@ -209,44 +125,14 @@
       color: var(--muted);
     }
 
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    @media (max-width: 680px) {
-      .gallery-grid { grid-template-columns: 1fr; }
-    }
-
-    .photo-item {
-      margin: 0;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--card-2);
-    }
-
-    .photo-item img {
-      width: 100%;
-      height: 185px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-item figcaption {
-      padding: 9px 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
     .media-card {
       margin-top: 12px;
       padding: 14px;
       border-radius: 16px;
-      background: linear-gradient(145deg, rgba(34, 211, 238, 0.14), rgba(236, 72, 153, 0.16));
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.12), rgba(236, 72, 153, 0.14));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      gap: 12px;
     }
 
     .media-grid {
@@ -262,10 +148,11 @@
 
     .media-cover {
       width: 100%;
-      height: 168px;
+      height: 165px;
       object-fit: cover;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
     .track-name {
@@ -307,11 +194,7 @@
       box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
     }
 
-    .status-msg {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #fde047;
-    }
+    .btn-dl:hover { filter: brightness(1.08); }
 
     .follow-box {
       display: flex;
@@ -319,17 +202,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 20px;
-      border-radius: 18px;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(34, 211, 238, 0.18));
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(34, 211, 238, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .btn-follow {
       border: 0;
-      padding: 10px 20px;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-weight: 800;
+      font-weight: 700;
       color: #06131a;
       background: linear-gradient(90deg, var(--emerald), var(--cyan));
       cursor: pointer;
@@ -343,40 +226,17 @@
     <header class="hero">
       <div>
         <h1 class="hero-title">⚡ DISBOARD · DAILY HUB</h1>
-        <p class="hero-sub">รวมข่าวสาร เพลง Cover ดาวน์โหลดได้ และมุมพักผ่อนสไตล์นีออน</p>
-        <div class="badge-row">
-          <span class="badge">NEON GITHUB EDITION</span>
-          <span class="badge-outline">2027</span>
-        </div>
+        <p class="hero-sub">รวมข่าวสาร เพลง Cover ดาวน์โหลดได้ และเมนูแนะนำประจำวัน</p>
       </div>
-
-      <div class="profile-card">
-        <img
-          class="avatar"
-          src="พิมพ์บนภาพ_1788912996443.jpg"
-          alt="รูปโปรไฟล์เจ้าของเพจ"
-        />
-        <div>
-          <div style="font-weight:800;font-size:15px;">sharke555</div>
-          <div style="font-size:12px;color:var(--muted);">เพลงลูกทุ่ง Cover เพราะๆ &amp; บันทึกประจำวัน</div>
-        </div>
-      </div>
+      <span class="badge">NEON DISBOARD EDITION</span>
     </header>
-
-    <section class="banner-strip" aria-label="ภาพบรรยากาศ">
-      <img src="642275.jpg" alt="บรรยากาศบ้านสวนและน้ำตก" />
-      <div class="banner-caption">
-        <strong>🌿 มุมพักผ่อนบ้านสวน · อัปเดตเพลงและข่าวทุกวัน</strong>
-        <span style="color:#67e8f9;">GitHub Pages</span>
-      </div>
-    </section>
 
     <!-- 1. ข่าวสารสำคัญประจำวัน -->
     <section class="box" data-section="news">
       <h2 class="box-title">📰 ข่าวสารสำคัญประจำวัน</h2>
       <div class="chips">
-        <button class="chip active" data-target="news-pol" type="button">การเมือง-เศรษฐกิจ</button>
-        <button class="chip" data-target="news-stock" type="button">ข่าวหุ้น</button>
+        <button class="chip active" data-target="news-pol">การเมือง-เศรษฐกิจ</button>
+        <button class="chip" data-target="news-stock">ข่าวหุ้น</button>
       </div>
       <div class="content" id="news-pol">
         <ul><li>สรุปประเด็นนโยบายและทิศทางค่าเงินประจำวัน</li></ul>
@@ -390,8 +250,8 @@
     <section class="box" data-section="ent">
       <h2 class="box-title">🎵 บันเทิง</h2>
       <div class="chips">
-        <button class="chip" data-target="ent-luk" type="button">ลูกทุ่ง Cover (2)</button>
-        <button class="chip active" data-target="ent-intl" type="button">สากล Cover (1)</button>
+        <button class="chip" data-target="ent-luk">ลูกทุ่ง Cover (2)</button>
+        <button class="chip active" data-target="ent-intl">สากล Cover (1)</button>
       </div>
 
       <div class="content" id="ent-luk" hidden>
@@ -407,28 +267,23 @@
           <div class="media-grid">
             <img
               class="media-cover"
-              src="watermarked_img_18003208139962215563.webp"
+              src="./watermarked_img_18003208139962215563.webp"
               alt="หน้าปกเพลง Cover"
             />
             <div>
               <p class="track-name">Hotel California - Eagles (Acoustic Cover)</p>
               <p class="track-note">กดเล่นฟังสดบนหน้าเพจ หรือกดปุ่มดาวน์โหลดเพื่อเก็บไฟล์ MP3</p>
-              <audio id="audioPlayer" controls preload="metadata">
-                <source
-                  src="vidssave.com%20Hotel%20California%20-%20Eagles%20_%20PLETHORA%20(Acoustic%20Cover)%20LOW.mp3"
-                  type="audio/mpeg"
-                />
-                เบราว์เซอร์ของคุณไม่รองรับเครื่องเล่นเสียง HTML5
-              </audio>
+              <audio
+                controls
+                preload="metadata"
+                src="./vidssave.com%20Hotel%20California%20-%20Eagles%20_%20PLETHORA%20(Acoustic%20Cover)%20LOW.mp3"
+              ></audio>
               <div class="actions">
                 <a
                   class="btn-dl"
-                  href="vidssave.com%20Hotel%20California%20-%20Eagles%20_%20PLETHORA%20(Acoustic%20Cover)%20LOW.mp3"
+                  href="./vidssave.com%20Hotel%20California%20-%20Eagles%20_%20PLETHORA%20(Acoustic%20Cover)%20LOW.mp3"
                   download="Hotel-California-Acoustic-Cover.mp3"
                 >⬇ ดาวน์โหลด MP3</a>
-              </div>
-              <div class="status-msg" id="audioStatus" hidden>
-                ไม่สามารถโหลดไฟล์ MP3 ได้ — ตรวจสอบชื่อไฟล์ใน repo ว่าตรงกันหรือไม่
               </div>
             </div>
           </div>
@@ -436,22 +291,7 @@
       </div>
     </section>
 
-    <!-- 3. อัลบั้มรูปของฉัน -->
-    <section class="box">
-      <h2 class="box-title">🖼️ อัลบั้มรูปของฉัน</h2>
-      <div class="gallery-grid">
-        <figure class="photo-item">
-          <img src="พิมพ์บนภาพ_1788912996443.jpg" alt="ภาพเจ้าของเพจจิบกาแฟ" />
-          <figcaption>ภาพเจ้าของเพจ · บรรยากาศยามเช้า</figcaption>
-        </figure>
-        <figure class="photo-item">
-          <img src="642275.jpg" alt="ภาพบ้านสวนและน้ำตก" />
-          <figcaption>บ้านสวนและน้ำตก · มุมพักผ่อน</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 4. เมนูแนะนำ -->
+    <!-- 3. เมนูแนะนำ -->
     <section class="box">
       <h2 class="box-title">🍜 เมนูแนะนำ</h2>
       <div class="chips">
@@ -462,19 +302,11 @@
       </div>
     </section>
 
-    <!-- 5. เกรดความรู้สุขภาพ -->
-    <section class="box">
-      <h2 class="box-title">🩺 เกรดความรู้สุขภาพ</h2>
-      <div class="content">
-        <ul><li>ดื่มน้ำให้เพียงพอและพักผ่อนให้ครบ 7–8 ชั่วโมงต่อวัน</li></ul>
-      </div>
-    </section>
-
     <!-- กล่องติดตามเพจ -->
     <section class="follow-box">
       <div>
         <strong>✨ ติดตามอัปเดตเพลงและข่าวใหม่</strong>
-        <div class="hero-sub" id="followCount" style="margin:2px 0 0;">ผู้ติดตามตอนนี้: 128 คน</div>
+        <div class="hero-sub" id="followCount">ผู้ติดตามตอนนี้: 128 คน</div>
       </div>
       <button class="btn-follow" id="followBtn" type="button">+ ติดตามเพจ</button>
     </section>
@@ -507,14 +339,6 @@
       followBtn.textContent = followed ? '✓ กำลังติดตาม' : '+ ติดตามเพจ';
       followCount.textContent = `ผู้ติดตามตอนนี้: ${count} คน`;
     });
-
-    const audio = document.getElementById('audioPlayer');
-    const statusMsg = document.getElementById('audioStatus');
-    if (audio && statusMsg) {
-      audio.addEventListener('error', () => {
-        statusMsg.hidden = false;
-      }, true);
-    }
   </script>
 </body>
 </html>
